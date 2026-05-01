@@ -1,0 +1,2454 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ÔN THI THPTQG – Tin Học</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --surface: #111827;
+      --surface2: #1a2235;
+      --border: #1e2d4a;
+      --accent: #3b82f6;
+      --accent2: #06b6d4;
+      --accent3: #8b5cf6;
+      --gold: #f59e0b;
+      --red: #ef4444;
+      --green: #10b981;
+      --text: #e2e8f0;
+      --text2: #94a3b8;
+      --text3: #4b5563;
+      --mono: 'Space Mono', monospace;
+      --sans: 'Be Vietnam Pro', sans-serif;
+      --radius: 12px;
+      --glow: 0 0 30px rgba(59, 130, 246, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ===== BACKGROUND ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 0%, rgba(59, 130, 246, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 100%, rgba(139, 92, 246, 0.07) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 14, 26, 0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--accent), var(--accent3));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text2);
+      font-family: var(--sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface2);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: var(--accent);
+      color: white;
+    }
+
+    /* ===== MAIN LAYOUT ===== */
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+
+    /* ===== PAGE SECTIONS ===== */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      text-align: center;
+      padding: 48px 0 40px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      color: var(--text2);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+
+    /* ===== STATS ROW ===== */
+    .stats-row {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 24px;
+      text-align: center;
+      min-width: 120px;
+    }
+
+    .stat-card .num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-family: var(--mono);
+      line-height: 1;
+    }
+
+    .stat-card .label {
+      font-size: 0.75rem;
+      color: var(--text2);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* ===== CONFIG PANEL ===== */
+    .config-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--glow);
+    }
+
+    .config-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text2);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .config-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .config-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .config-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text2);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .config-group select,
+    .config-group input {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      padding: 10px 14px;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .config-group select:focus,
+    .config-group input:focus {
+      border-color: var(--accent);
+    }
+
+    .config-group select option {
+      background: var(--surface2);
+    }
+
+    /* ===== TOPIC TAGS ===== */
+    .topic-section {
+      margin-bottom: 24px;
+    }
+
+    .topic-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .topic-tag {
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--text2);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .topic-tag.selected {
+      background: rgba(59, 130, 246, 0.15);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .topic-tag:hover {
+      border-color: var(--text3);
+      color: var(--text);
+    }
+
+    /* ===== API KEY SECTION ===== */
+    .api-section {
+      background: rgba(245, 158, 11, 0.06);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .api-section .api-icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .api-section .api-info {
+      flex: 1;
+    }
+
+    .api-section .api-info p {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .api-section input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      padding: 7px 10px;
+      border-radius: 6px;
+      outline: none;
+    }
+
+    .api-section input:focus {
+      border-color: var(--gold);
+    }
+
+    /* ===== GENERATE BUTTON ===== */
+    .generate-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent3));
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-family: var(--sans);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      letter-spacing: -0.2px;
+    }
+
+    .generate-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 30px rgba(59, 130, 246, 0.35);
+    }
+
+    .generate-btn:active {
+      transform: translateY(0);
+    }
+
+    .generate-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .generate-btn .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: none;
+    }
+
+    .generate-btn.loading .spinner {
+      display: block;
+    }
+
+    .generate-btn.loading .btn-text {
+      opacity: 0.8;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ===== EXAM PAPER ===== */
+    .exam-wrapper {
+      display: none;
+      animation: fadeUp 0.4s ease;
+    }
+
+    .exam-wrapper.visible {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .exam-header-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: gap;
+      gap: 16px;
+    }
+
+    .exam-meta {
+      flex: 1;
+    }
+
+    .exam-meta h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: -0.5px;
+    }
+
+    .exam-meta .exam-info {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .exam-info-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      color: var(--text2);
+      font-weight: 500;
+    }
+
+    .exam-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      padding: 8px 16px;
+      background: var(--accent);
+      border: none;
+      color: white;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+    }
+
+    /* ===== EXAM STRUCTURE ===== */
+    .exam-section {
+      margin-bottom: 24px;
+    }
+
+    .section-header {
+      background: linear-gradient(135deg, var(--surface2), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 10px 10px 0 0;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .section-count {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+    }
+
+    /* ===== QUESTIONS ===== */
+    .questions-list {
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      overflow: hidden;
+    }
+
+    .question-item {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+      transition: background 0.15s;
+    }
+
+    .question-item:last-child {
+      border-bottom: none;
+    }
+
+    .question-item:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .question-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text2);
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .question-text {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      font-weight: 500;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .choices {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .choice {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-size: 0.88rem;
+      background: var(--surface2);
+      color: var(--text2);
+      user-select: none;
+      line-height: 1.5;
+    }
+
+    .choice:hover {
+      border-color: rgba(59, 130, 246, 0.4);
+      color: var(--text);
+      background: rgba(59, 130, 246, 0.05);
+    }
+
+    .choice.selected {
+      border-color: var(--accent);
+      background: rgba(59, 130, 246, 0.1);
+      color: var(--text);
+    }
+
+    .choice.correct {
+      border-color: var(--green);
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--green);
+    }
+
+    .choice.wrong {
+      border-color: var(--red);
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--red);
+    }
+
+    .choice-letter {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      font-family: var(--mono);
+      margin-top: 1px;
+    }
+
+    .choice.selected .choice-letter {
+      background: var(--accent);
+      color: white;
+    }
+
+    .choice.correct .choice-letter {
+      background: var(--green);
+      color: white;
+    }
+
+    .choice.wrong .choice-letter {
+      background: var(--red);
+      color: white;
+    }
+
+    /* tags */
+    .question-tags {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .q-tag.nla {
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--accent);
+    }
+
+    .q-tag.nlb {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--green);
+    }
+
+    .q-tag.nlc {
+      background: rgba(139, 92, 246, 0.15);
+      color: #a78bfa;
+    }
+
+    .q-tag.ict {
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--accent2);
+    }
+
+    .q-tag.cs {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+    }
+
+    .q-tag.nhan-biet {
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--text2);
+    }
+
+    .q-tag.thong-hieu {
+      background: rgba(251, 191, 36, 0.1);
+      color: #fbbf24;
+    }
+
+    .q-tag.van-dung {
+      background: rgba(239, 68, 68, 0.1);
+      color: #f87171;
+    }
+
+    /* ===== SCORE PANEL ===== */
+    .score-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      animation: fadeUp 0.4s ease;
+      text-align: center;
+    }
+
+    .score-panel.visible {
+      display: block;
+    }
+
+    .score-circle {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent) var(--pct, 0%), var(--surface2) 0%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      position: relative;
+    }
+
+    .score-circle::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: var(--surface);
+    }
+
+    .score-num {
+      position: relative;
+      z-index: 1;
+      font-family: var(--mono);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .score-label {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .score-sub {
+      color: var(--text2);
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+    }
+
+    .score-breakdown {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .breakdown-item {
+      text-align: center;
+      padding: 10px 16px;
+      background: var(--surface2);
+      border-radius: 8px;
+    }
+
+    .breakdown-item .n {
+      font-size: 1.2rem;
+      font-weight: 800;
+      font-family: var(--mono);
+    }
+
+    .breakdown-item .l {
+      font-size: 0.72rem;
+      color: var(--text2);
+      font-weight: 500;
+    }
+
+    /* ===== LOADING STATE ===== */
+    .loading-overlay {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 48px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .loading-overlay.visible {
+      display: block;
+    }
+
+    .loading-dots {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .loading-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: bounce 1.2s infinite;
+    }
+
+    .loading-dot:nth-child(2) {
+      animation-delay: 0.2s;
+      background: var(--accent2);
+    }
+
+    .loading-dot:nth-child(3) {
+      animation-delay: 0.4s;
+      background: var(--accent3);
+    }
+
+    @keyframes bounce {
+
+      0%,
+      80%,
+      100% {
+        transform: scale(0.6);
+        opacity: 0.4;
+      }
+
+      40% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .loading-text {
+      color: var(--text2);
+      font-size: 0.9rem;
+    }
+
+    .loading-text strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* ===== PROGRESS BAR ===== */
+    .exam-progress {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      min-width: 200px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      display: none;
+      z-index: 50;
+    }
+
+    .exam-progress.visible {
+      display: block;
+    }
+
+    .progress-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text2);
+      margin-bottom: 10px;
+    }
+
+    .progress-bar-wrap {
+      background: var(--surface2);
+      border-radius: 4px;
+      height: 6px;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width 0.3s ease;
+    }
+
+    .progress-counts {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text2);
+    }
+
+    /* ===== SUBMIT BTN ===== */
+    .submit-section {
+      text-align: center;
+      margin: 24px 0;
+    }
+
+    .submit-btn {
+      padding: 14px 40px;
+      background: linear-gradient(135deg, var(--green), #059669);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-family: var(--sans);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+    }
+
+    /* ===== TOPIC MAP PAGE ===== */
+    .topic-map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .topic-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color 0.2s;
+    }
+
+    .topic-card:hover {
+      border-color: var(--accent);
+    }
+
+    .topic-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .topic-card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .topic-card-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .topic-card-sub {
+      font-size: 0.78rem;
+      color: var(--text2);
+    }
+
+    .topic-items {
+      list-style: none;
+    }
+
+    .topic-items li {
+      padding: 5px 0;
+      font-size: 0.82rem;
+      color: var(--text2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .topic-items li:last-child {
+      border-bottom: none;
+    }
+
+    .topic-items li::before {
+      content: '▸';
+      color: var(--accent);
+      font-size: 0.65rem;
+    }
+
+    /* ===== MATRIX PAGE ===== */
+    .matrix-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-size: 0.83rem;
+    }
+
+    .matrix-table th {
+      background: var(--surface2);
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text2);
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .matrix-table td {
+      padding: 10px 14px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    .matrix-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .matrix-table td:last-child {
+      border-right: none;
+    }
+
+    .matrix-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .matrix-table .total-row td {
+      background: rgba(59, 130, 246, 0.06);
+      font-weight: 700;
+      color: var(--accent);
+      font-family: var(--mono);
+    }
+
+    .matrix-note {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text2);
+      font-style: italic;
+      line-height: 1.6;
+      padding: 12px 16px;
+      background: var(--surface2);
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+    }
+
+    /* ===== ALERTS ===== */
+    .alert {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .alert.error {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #f87171;
+    }
+
+    .alert.info {
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      color: var(--accent);
+    }
+
+    /* scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text3);
+    }
+
+    /* ===== CODE BLOCKS ===== */
+    .code-block {
+      background: #0d1117;
+      border: 1px solid #2a3441;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 6px 0;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: #c9d1d9;
+      overflow-x: auto;
+      white-space: pre;
+      display: block;
+    }
+
+    .code-block .code-keyword {
+      color: #ff7b72;
+    }
+
+    .code-block .code-string {
+      color: #a5d6ff;
+    }
+
+    .code-block .code-func {
+      color: #d2a8ff;
+    }
+
+    .code-block .code-num {
+      color: #79c0ff;
+    }
+
+    .code-block .code-comment {
+      color: #8b949e;
+      font-style: italic;
+    }
+
+    .code-inline {
+      background: #0d1117;
+      border: 1px solid #2a3441;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: #c9d1d9;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 640px) {
+      .exam-header-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .header-nav .nav-btn {
+        padding: 6px 8px;
+        font-size: 0.78rem;
+      }
+
+      .logo-text {
+        display: none;
+      }
+    }
+    /* ===== OVERFLOW & FORMATTING FIXES ===== */
+    .choice, .question-text {
+      word-break: break-word;
+      max-width: 100%;
+    }
+    .code-block-wrapper {
+      max-width: 100%;
+      overflow-x: auto;
+      background: #0d1117;
+      border: 1px solid #2a3441;
+      border-radius: 8px;
+      margin: 6px 0;
+    }
+    .code-block-wrapper .code-block {
+      display: block;
+      padding: 12px 16px;
+      background: transparent;
+      border: none;
+      margin: 0;
+      white-space: pre;
+    }
+
+    /* ===== PRINT STYLES ===== */
+    @media print {
+      body, .app, .page {
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+      }
+      body::before { display: none !important; }
+      header, .config-panel, .hero, .stats-row, .exam-actions, .exam-progress, .submit-section, .score-panel, .loading-overlay {
+        display: none !important;
+      }
+      .exam-header-bar {
+        border: none !important;
+        padding: 0 !important;
+        margin-bottom: 20px !important;
+        background: transparent !important;
+      }
+      .exam-meta h2 {
+        text-align: center;
+        font-size: 1.5rem !important;
+      }
+      .exam-wrapper {
+        display: block !important;
+        opacity: 1 !important;
+      }
+      .question-item, .choice {
+        break-inside: avoid;
+        background: transparent !important;
+        border: none !important;
+        color: black !important;
+        padding: 4px 0 !important;
+      }
+      .choice {
+        display: flex !important;
+      }
+      /* Hide all colored background boxes */
+      .choice.selected, .choice.correct, .choice.wrong {
+        background: transparent !important;
+        border: none !important;
+        color: black !important;
+      }
+      /* Normal letter circle */
+      .choice-letter {
+        background: transparent !important;
+        color: black !important;
+        border: 1px solid black !important;
+      }
+      .q-tag {
+        border: 1px solid #ccc !important;
+        background: transparent !important;
+        color: #333 !important;
+      }
+      .section-header {
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 2px solid black !important;
+        padding: 8px 0 !important;
+        border-radius: 0 !important;
+      }
+      .section-label, .section-title, .section-count {
+        color: black !important;
+      }
+      .code-block-wrapper {
+        border: 1px solid #999 !important;
+        background: #f9f9f9 !important;
+      }
+      .code-block, .code-inline {
+        color: black !important;
+        background: transparent !important;
+        border: none !important;
+      }
+      .code-keyword, .code-string, .code-num, .code-comment {
+        color: black !important; /* Reset syntax colors for clean B&W print */
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      <div class="logo-icon">📚</div>
+      <span class="logo-text">Ôn Thi <span>THPTQG</span> – Tin Học</span>
+    </div>
+    <nav class="header-nav">
+      <button class="nav-btn active" onclick="showPage('home')">Trang chủ</button>
+      <button class="nav-btn" onclick="showPage('generate')">Tạo đề thi</button>
+      <button class="nav-btn" onclick="showPage('topics')">Chủ đề</button>
+      <button class="nav-btn" onclick="showPage('matrix')">Ma trận</button>
+      <button class="nav-btn" onclick="showPage('history'); renderHistory()">Lịch sử</button>
+    </nav>
+  </header>
+
+  <div class="app">
+
+    <!-- ===== HOME PAGE ===== -->
+    <div id="page-home" class="page active">
+      <div class="hero">
+        <div class="hero-badge">🎯 Hệ thống ôn thi thông minh</div>
+        <h1>Ôn Thi <em>THPTQG</em><br>Môn Tin Học</h1>
+        <p>Generate đề thi minh họa theo đúng ma trận Bộ GD&ĐT, bám sát nội dung chương trình ICT & CS lớp 10–12.
+          Powered by Gemini AI.</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="num">40</div>
+          <div class="label">Câu / Đề</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">50</div>
+          <div class="label">Phút làm bài</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">3</div>
+          <div class="label">Cấp độ tư duy</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">7</div>
+          <div class="label">Chủ đề lớn</div>
+        </div>
+      </div>
+
+      <div class="config-panel">
+        <div class="config-title">🚀 Bắt đầu nhanh</div>
+        <p style="color:var(--text2);font-size:0.9rem;margin-bottom:20px;">Nhập API key Gemini và nhấn tạo đề để bắt đầu
+          ngay với cấu hình mặc định.</p>
+
+        <div class="api-section">
+          <div class="api-icon">🔑</div>
+          <div class="api-info">
+            <p>GEMINI API KEY</p>
+            <input type="password" id="apikey-home" placeholder="YOUR_GEMINI_API_KEY" oninput="syncApiKey(this.value)">
+          </div>
+        </div>
+
+        <button class="generate-btn" onclick="goGenerate()">
+          <span class="btn-text">⚡ Tạo đề thi ngay</span>
+        </button>
+      </div>
+
+      <!-- Ma trận tóm tắt -->
+      <div style="margin-top:32px;">
+        <div class="config-title"
+          style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text2);display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+          📊 Cấu trúc đề thi minh họa
+          <div style="flex:1;height:1px;background:var(--border);"></div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th rowspan="2" style="text-align:left;">Năng lực</th>
+                <th colspan="3">Phần I (mỗi câu = 1 lệnh hỏi)</th>
+                <th colspan="3">Phần II (mỗi ý = 1 lệnh hỏi)</th>
+              </tr>
+              <tr>
+                <th>Nhận biết</th>
+                <th>Thông hiểu</th>
+                <th>Vận dụng</th>
+                <th>Nhận biết</th>
+                <th>Thông hiểu</th>
+                <th>Vận dụng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>NLa – Sử dụng & quản lý PTCNTTTT</td>
+                <td>5</td>
+                <td>4</td>
+                <td>2</td>
+                <td>1-CS</td>
+                <td>–</td>
+                <td>–</td>
+              </tr>
+              <tr>
+                <td>NLb – Ứng xử phù hợp trong môi trường số</td>
+                <td>1</td>
+                <td>1</td>
+                <td>1</td>
+                <td>–</td>
+                <td>–</td>
+                <td>–</td>
+              </tr>
+              <tr>
+                <td>NLc – Giải quyết vấn đề với CNTTTT & GQVD&ST</td>
+                <td>4</td>
+                <td>3</td>
+                <td>3</td>
+                <td>2 (3-CS, 4-ICT)</td>
+                <td>2 (2-CS, 2-ICT)</td>
+                <td>4 (2-CS, 2-ICT)</td>
+              </tr>
+              <tr class="total-row">
+                <td>Tổng (câu ICT/CS)</td>
+                <td>10</td>
+                <td>8</td>
+                <td>6</td>
+                <td>6</td>
+                <td>4</td>
+                <td>6</td>
+              </tr>
+              <tr class="total-row">
+                <td>Tổng (lệnh hỏi trong đề)</td>
+                <td colspan="3">24 câu</td>
+                <td colspan="3">16 lệnh hỏi → 8 câu</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== GENERATE PAGE ===== -->
+    <div id="page-generate" class="page">
+      <div style="margin-bottom:24px;">
+        <h2 style="font-size:1.5rem;font-weight:800;letter-spacing:-0.5px;margin-bottom:6px;">Tạo Đề Thi Minh Họa</h2>
+        <p style="color:var(--text2);font-size:0.9rem;">Tùy chỉnh theo nhu cầu ôn tập, AI sẽ generate đề đúng chuẩn ma
+          trận.</p>
+      </div>
+
+      <!-- Config Panel -->
+      <div class="config-panel" style="margin-bottom:20px;">
+        <div class="config-title">⚙️ Cấu hình đề thi</div>
+
+        <div class="api-section">
+          <div class="api-icon">🔑</div>
+          <div class="api-info">
+            <p>GEMINI API KEY (bắt buộc)</p>
+            <input type="password" id="apikey-gen" placeholder="YOUR_GEMINI_API_KEY" oninput="syncApiKey(this.value)">
+          </div>
+        </div>
+
+        <div class="config-grid">
+          <div class="config-group">
+            <label>Định hướng học sinh</label>
+            <select id="orientation">
+              <option value="both">Cả ICT và CS (Đề chung)</option>
+              <option value="ict">Tin học ứng dụng (ICT)</option>
+              <option value="cs">Khoa học máy tính (CS)</option>
+            </select>
+          </div>
+          <div class="config-group">
+            <label>Lớp trọng tâm</label>
+            <select id="grade">
+              <option value="all">Cả 3 lớp (10 + 11 + 12)</option>
+              <option value="10">Lớp 10</option>
+              <option value="11">Lớp 11</option>
+              <option value="12">Lớp 12</option>
+            </select>
+          </div>
+          <div class="config-group">
+            <label>Mức độ khó</label>
+            <select id="difficulty">
+              <option value="standard">Chuẩn (đúng ma trận)</option>
+              <option value="easy">Dễ hơn (luyện nền)</option>
+              <option value="hard">Khó hơn (luyện nâng cao)</option>
+            </select>
+          </div>
+          <div class="config-group">
+            <label>Số câu Phần I</label>
+            <select id="partICount">
+              <option value="24">24 câu (chuẩn)</option>
+              <option value="12">12 câu (ôn nhanh)</option>
+            </select>
+          </div>
+          <div class="config-group">
+            <label>Model AI</label>
+            <select id="modelSelect">
+              <option value="gemini-2.5-flash">Gemini 2.5 Flash (khuyên dùng)</option>
+              <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash Lite (nhanh)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Topic selection -->
+        <div class="topic-section">
+          <div class="config-title">📚 Chủ đề ưu tiên (bỏ trống = lấy tất cả)</div>
+          <div class="topic-grid" id="topicGrid">
+            <!-- filled by JS -->
+          </div>
+        </div>
+
+        <div id="gen-error" class="alert error" style="display:none;"></div>
+
+        <button class="generate-btn" id="genBtn" onclick="generateExam()">
+          <div class="spinner"></div>
+          <span class="btn-text">🤖 Generate Đề Thi với AI</span>
+        </button>
+      </div>
+
+      <!-- Loading -->
+      <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-dots">
+          <div class="loading-dot"></div>
+          <div class="loading-dot"></div>
+          <div class="loading-dot"></div>
+        </div>
+        <p class="loading-text">
+          <strong>Gemini đang tạo đề thi...</strong><br>
+          Đang crawl nội dung từ docs.mrschool.vn và generate câu hỏi theo ma trận<br>
+          <span id="loadingDetail" style="font-size:0.8rem;color:var(--text3);">Quá trình này có thể mất 20–40
+            giây</span>
+        </p>
+      </div>
+
+      <!-- Score panel -->
+      <div class="score-panel" id="scorePanel">
+        <div class="score-circle" id="scoreCircle">
+          <span class="score-num" id="scoreNum">0/40</span>
+        </div>
+        <div class="score-label" id="scoreLabel">Kết quả bài làm</div>
+        <div class="score-sub" id="scoreSub"></div>
+        <div class="score-breakdown" id="scoreBreakdown"></div>
+        <div style="margin-top:16px;display:flex;gap:8px;justify-content:center;">
+          <button class="btn-outline" onclick="reviewAnswers()">📋 Xem đáp án</button>
+          <button class="btn-primary" onclick="generateExam()">🔄 Thi lại</button>
+        </div>
+      </div>
+
+      <!-- Exam Paper -->
+      <div class="exam-wrapper" id="examWrapper">
+        <div class="exam-header-bar">
+          <div class="exam-meta">
+            <h2 id="examTitle">ĐỀ THI MINH HỌA THPTQG – MÔN TIN HỌC</h2>
+            <div class="exam-info">
+              <span class="exam-info-item">⏱ <span id="examTime">50 phút</span></span>
+              <span class="exam-info-item">📝 <span id="examQCount">40 câu</span></span>
+              <span class="exam-info-item">🎯 <span id="examOrientation">Đề chung ICT/CS</span></span>
+            </div>
+          </div>
+          <div class="exam-actions">
+            <button class="btn-outline" onclick="printExam()">🖨 In đề</button>
+            <button class="btn-outline" onclick="showAnswerKey()">📋 Đáp án</button>
+          </div>
+        </div>
+
+        <!-- Part I -->
+        <div class="exam-section">
+          <div class="section-header">
+            <div>
+              <div class="section-label">Phần 1</div>
+              <div class="section-title">Câu hỏi trắc nghiệm nhiều lựa chọn</div>
+            </div>
+            <div class="section-count" id="part1Count">24 câu</div>
+          </div>
+          <div class="questions-list" id="part1Questions"></div>
+        </div>
+
+        <!-- Part II -->
+        <div class="exam-section">
+          <div class="section-header" style="background:linear-gradient(135deg,rgba(139,92,246,0.12),var(--surface));">
+            <div>
+              <div class="section-label" style="color:var(--accent3);">Phần 2</div>
+              <div class="section-title">Câu hỏi đúng/sai (4 lệnh hỏi mỗi câu)</div>
+            </div>
+            <div class="section-count" id="part2Count">4 câu (16 lệnh hỏi)</div>
+          </div>
+          <div class="questions-list" id="part2Questions"></div>
+        </div>
+
+        <div class="submit-section">
+          <button class="submit-btn" onclick="submitExam()">✅ Nộp bài & Xem kết quả</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TOPICS PAGE ===== -->
+    <div id="page-topics" class="page">
+      <div style="margin-bottom:24px;">
+        <h2 style="font-size:1.5rem;font-weight:800;letter-spacing:-0.5px;margin-bottom:6px;">Bản đồ Chủ Đề</h2>
+        <p style="color:var(--text2);font-size:0.9rem;">Toàn bộ nội dung chương trình Tin học THPT theo Chương trình
+          GDPT 2018</p>
+      </div>
+      <div class="topic-map-grid" id="topicMapGrid"></div>
+    </div>
+
+    <!-- ===== MATRIX PAGE ===== -->
+    <div id="page-matrix" class="page">
+      <div style="margin-bottom:24px;">
+        <h2 style="font-size:1.5rem;font-weight:800;letter-spacing:-0.5px;margin-bottom:6px;">Ma Trận Đề Thi Minh Họa
+        </h2>
+        <p style="color:var(--text2);font-size:0.9rem;">Bảng năng lực và cấp độ tư duy theo chuẩn Bộ GD&ĐT</p>
+      </div>
+
+      <div style="overflow-x:auto;margin-bottom:16px;">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th rowspan="2" style="text-align:left;min-width:220px;">Năng lực</th>
+              <th colspan="3" style="border-bottom:1px solid var(--border);">Phần I – Mỗi câu = 1 lệnh hỏi</th>
+              <th colspan="3" style="border-bottom:1px solid var(--border);">Phần II – Mỗi ý = 1 lệnh hỏi</th>
+            </tr>
+            <tr>
+              <th>Nhận biết</th>
+              <th>Thông hiểu</th>
+              <th>Vận dụng</th>
+              <th>Nhận biết</th>
+              <th>Thông hiểu</th>
+              <th>Vận dụng</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>NLa</strong> – Sử dụng và quản lý các PTCNTT&TT</td>
+              <td>5</td>
+              <td>4</td>
+              <td>2</td>
+              <td><span style="color:var(--gold);">1-CS</span></td>
+              <td>–</td>
+              <td>–</td>
+            </tr>
+            <tr>
+              <td><strong>NLb</strong> – Ứng xử phù hợp trong môi trường số</td>
+              <td>1</td>
+              <td>1</td>
+              <td>1</td>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+            </tr>
+            <tr>
+              <td><strong>NLc</strong> – Giải quyết vấn đề với sự trợ giúp của CNTT&TT và GQVD&ST</td>
+              <td>4</td>
+              <td>3</td>
+              <td>3</td>
+              <td><span style="color:var(--accent2);">2 (3-CS, 4-ICT)</span></td>
+              <td><span style="color:var(--accent2);">2 (2-CS, 2-ICT)</span></td>
+              <td><span style="color:var(--accent2);">4 (2-CS, 2-ICT)</span></td>
+            </tr>
+            <tr class="total-row">
+              <td>Tổng (số lệnh hỏi của mỗi trong hai định hướng ICT/CS)</td>
+              <td>10</td>
+              <td>8</td>
+              <td>6</td>
+              <td>6</td>
+              <td>4</td>
+              <td>6</td>
+            </tr>
+            <tr class="total-row">
+              <td>Tổng (số lệnh hỏi trong đề thi)</td>
+              <td>10</td>
+              <td>8</td>
+              <td>6</td>
+              <td>10</td>
+              <td>6</td>
+              <td>8</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="matrix-note">
+        <strong>Ghi chú:</strong> Các con số trong bảng thể hiện số lượng lệnh hỏi. Mỗi câu hỏi tại Phần I là một lệnh
+        hỏi; mỗi ý hỏi tại Phần II là một lệnh hỏi. Phần II gồm 4 câu, mỗi câu có 4 lệnh hỏi đúng/sai (tổng 16 lệnh
+        hỏi). Thí sinh được chọn làm đề ICT hoặc CS; đề chung cho cả hai định hướng.
+      </div>
+
+      <div style="margin-top:24px;">
+        <div class="config-title"
+          style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text2);display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+          📐 Phân bổ điểm
+          <div style="flex:1;height:1px;background:var(--border);"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;">
+            <div
+              style="font-size:0.72rem;color:var(--text2);font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">
+              Phần I</div>
+            <div style="font-size:1rem;font-weight:700;margin-bottom:4px;">24 câu trắc nghiệm</div>
+            <div style="font-size:0.82rem;color:var(--text2);">Mỗi câu đúng: <strong style="color:var(--green);">0.25
+                điểm</strong></div>
+            <div style="font-size:0.82rem;color:var(--text2);">Tổng: <strong style="color:var(--accent);">6.0
+                điểm</strong></div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;">
+            <div
+              style="font-size:0.72rem;color:var(--accent3);font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">
+              Phần II</div>
+            <div style="font-size:1rem;font-weight:700;margin-bottom:4px;">4 câu đúng/sai</div>
+            <div style="font-size:0.82rem;color:var(--text2);">Đúng 2 ý: <strong
+                style="color:var(--gold);">0.5đ</strong> | Đúng 3 ý: <strong style="color:var(--gold);">0.75đ</strong> |
+              Đúng 4 ý: <strong style="color:var(--green);">1.0đ</strong></div>
+            <div style="font-size:0.82rem;color:var(--text2);">Tổng tối đa: <strong style="color:var(--accent);">4.0
+                điểm</strong></div>
+          </div>
+          <div
+            style="background:linear-gradient(135deg,rgba(59,130,246,0.1),rgba(139,92,246,0.1));border:1px solid rgba(59,130,246,0.2);border-radius:10px;padding:16px;">
+            <div
+              style="font-size:0.72rem;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">
+              Tổng cộng</div>
+            <div style="font-size:1.5rem;font-weight:900;font-family:var(--mono);color:var(--accent);">10 điểm</div>
+            <div style="font-size:0.82rem;color:var(--text2);">Thời gian: <strong>50 phút</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== HISTORY PAGE ===== -->
+    <div id="page-history" class="page">
+      <div style="margin-bottom:24px;">
+        <h2 style="font-size:1.5rem;font-weight:800;letter-spacing:-0.5px;margin-bottom:6px;">Lịch sử làm bài</h2>
+        <p style="color:var(--text2);font-size:0.9rem;">Danh sách các đề thi và kết quả bạn đã làm trước đây.</p>
+      </div>
+      <div id="historyList"></div>
+    </div>
+
+  </div><!-- /app -->
+
+  <!-- Floating progress -->
+  <div class="exam-progress" id="examProgress">
+    <div class="progress-title">📊 Tiến độ làm bài</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+    </div>
+    <div class="progress-counts">
+      <span id="progressDone">0 đã trả lời</span>
+      <span id="progressTotal">40 câu</span>
+    </div>
+  </div>
+
+  <script>
+    // ===== STATE =====
+    let state = {
+      apiKey: '',
+      examData: null,
+      answers: {},   // questionId -> answer (choice index or 'true'/'false' per sub)
+      submitted: false,
+      selectedTopics: []
+    };
+
+    // ===== TOPICS DATA =====
+    const TOPICS = [
+      {
+        id: 'A', label: 'Chủ đề A – Máy tính & xã hội tri thức', icon: '💻', color: '#3b82f6',
+        items: ['Lịch sử phát triển máy tính', 'Phần cứng & phần mềm', 'Biểu diễn thông tin số', 'An toàn thông tin cơ bản']
+      },
+      {
+        id: 'B', label: 'Chủ đề B – Mạng máy tính & Internet', icon: '🌐', color: '#06b6d4',
+        items: ['Kiến trúc mạng, TCP/IP', 'Thiết bị mạng (Switch, AP, Modem)', 'Giao thức mạng', 'Mạng xã hội & an toàn mạng']
+      },
+      {
+        id: 'C', label: 'Chủ đề C – Lưu trữ, tìm kiếm & trao đổi TT', icon: '🗄', color: '#8b5cf6',
+        items: ['Hệ quản trị CSDL', 'Truy vấn SQL cơ bản', 'Tìm kiếm & lọc thông tin', 'Định dạng dữ liệu']
+      },
+      {
+        id: 'D', label: 'Chủ đề D – Đạo đức, pháp luật & văn hóa số', icon: '⚖️', color: '#f59e0b',
+        items: ['Bản quyền phần mềm', 'An toàn & bảo mật', 'Ứng xử văn minh số', 'Pháp luật CNTT']
+      },
+      {
+        id: 'E-ICT', label: 'Chủ đề E – Ứng dụng Tin học (ICT)', icon: '📊', color: '#10b981',
+        items: ['Xử lý văn bản nâng cao (Word)', 'Bảng tính (Excel/Calc)', 'Trình chiếu (PowerPoint)', 'Thiết kế web HTML/CSS']
+      },
+      {
+        id: 'F-CS', label: 'Chủ đề F – Giải quyết vấn đề (CS)', icon: '🧠', color: '#ef4444',
+        items: ['Thuật toán & lưu đồ', 'Lập trình Python/C++', 'Cấu trúc dữ liệu cơ bản', 'Đệ quy, sắp xếp, tìm kiếm']
+      },
+      {
+        id: 'G', label: 'Chủ đề G – Hướng nghiệp với Tin học', icon: '🎯', color: '#6366f1',
+        items: ['Các ngành nghề CNTT', 'Lập trình web/app/game', 'Dữ liệu lớn & AI', 'Điện toán đám mây']
+      },
+    ];
+
+    // ===== INIT =====
+    function init() {
+      renderTopicGrid();
+      renderTopicMap();
+    }
+
+    function renderHistory() {
+      const histEl = document.getElementById('historyList');
+      if (!histEl) return;
+      let history = JSON.parse(localStorage.getItem('thptqg_history') || '[]');
+      if (history.length === 0) {
+        histEl.innerHTML = '<p style="color:var(--text2)">Chưa có lịch sử làm bài.</p>';
+        return;
+      }
+      histEl.innerHTML = history.map(h => `
+        <div class="history-item-card" style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:transform 0.2s;" onclick="reviewExam('${h.id}')" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+          <div>
+            <div style="font-weight:700;margin-bottom:4px;color:var(--text)">${escHtml(h.title)}</div>
+            <div style="font-size:0.8rem;color:var(--text2)">${new Date(h.date).toLocaleString('vi-VN')}</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:1.4rem;font-family:var(--mono);font-weight:700;color:var(--accent)">${h.score.toFixed(2)}</div>
+            <div style="font-size:0.75rem;color:var(--text2)">Điểm</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function reviewExam(hxId) {
+      let history = JSON.parse(localStorage.getItem('thptqg_history') || '[]');
+      const h = history.find(x => String(x.id) === String(hxId));
+      if (!h) return;
+      state.examData = h.examData;
+      state.answers = h.answers || {};
+      state.submitted = false; // Reset to allow re-render
+      showPage('generate');
+      renderExam(state.examData, state.examData.info?.orientation || "Đề chung", state.examData.part1?.length || 24);
+      submitExam(true);
+    }
+
+    function renderTopicGrid() {
+      const grid = document.getElementById('topicGrid');
+      grid.innerHTML = TOPICS.map(t => `
+      <div class="topic-tag" data-id="${t.id}" onclick="toggleTopic('${t.id}', this)">
+        ${t.icon} ${t.id}
+      </div>
+    `).join('');
+    }
+
+    function renderTopicMap() {
+      const grid = document.getElementById('topicMapGrid');
+      grid.innerHTML = TOPICS.map(t => `
+      <div class="topic-card">
+        <div class="topic-card-header">
+          <div class="topic-card-icon" style="background:${t.color}22;font-size:1.2rem;">${t.icon}</div>
+          <div>
+            <div class="topic-card-title">${t.label.split('–')[0].trim()}</div>
+            <div class="topic-card-sub">${t.label.split('–')[1]?.trim() || ''}</div>
+          </div>
+        </div>
+        <ul class="topic-items">
+          ${t.items.map(i => `<li>${i}</li>`).join('')}
+        </ul>
+      </div>
+    `).join('');
+    }
+
+    function toggleTopic(id, el) {
+      if (state.selectedTopics.includes(id)) {
+        state.selectedTopics = state.selectedTopics.filter(t => t !== id);
+        el.classList.remove('selected');
+      } else {
+        state.selectedTopics.push(id);
+        el.classList.add('selected');
+      }
+    }
+
+    // ===== NAVIGATION =====
+    function showPage(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      event?.target?.classList.add('active');
+    }
+
+    function goGenerate() {
+      showPage('generate');
+      document.querySelectorAll('.nav-btn')[1].classList.add('active');
+      document.querySelectorAll('.nav-btn')[0].classList.remove('active');
+    }
+
+    function syncApiKey(val) {
+      state.apiKey = val;
+      document.getElementById('apikey-home').value = val;
+      document.getElementById('apikey-gen').value = val;
+    }
+
+    // ===== GENERATE EXAM =====
+    async function generateExam() {
+      const apiKey = document.getElementById('apikey-gen').value.trim() || document.getElementById('apikey-home').value.trim();
+      if (!apiKey) {
+        showError('Vui lòng nhập Gemini API Key trước khi tạo đề thi.');
+        return;
+      }
+      state.apiKey = apiKey;
+
+      const orientation = document.getElementById('orientation').value;
+      const grade = document.getElementById('grade').value;
+      const difficulty = document.getElementById('difficulty').value;
+      const partICount = parseInt(document.getElementById('partICount').value);
+      const selectedTopics = state.selectedTopics;
+
+      // UI
+      hideError();
+      setLoading(true);
+      document.getElementById('examWrapper').classList.remove('visible');
+      document.getElementById('scorePanel').classList.remove('visible');
+      state.answers = {};
+      state.submitted = false;
+
+      const orientationLabel = { both: 'Đề chung ICT & CS', ict: 'ICT – Tin học ứng dụng', cs: 'CS – Khoa học máy tính' }[orientation];
+      const gradeLabel = grade === 'all' ? 'Lớp 10–12' : `Lớp ${grade}`;
+      const topicHint = selectedTopics.length ? `Ưu tiên chủ đề: ${selectedTopics.join(', ')}` : 'Tất cả chủ đề';
+
+      const prompt = buildPrompt(orientation, grade, difficulty, partICount, selectedTopics, orientationLabel, gradeLabel, topicHint);
+      const model = document.getElementById('modelSelect').value;
+
+      try {
+        // === CALL 1: Generate Part I ===
+        document.getElementById('loadingDetail').textContent = '🔄 Đang tạo Phần I (trắc nghiệm)...';
+        const promptP1 = buildPromptPart1(orientation, grade, difficulty, partICount, selectedTopics, orientationLabel, gradeLabel, topicHint);
+        const part1Data = await callGemini(apiKey, model, promptP1);
+        const part1 = part1Data.part1 || part1Data.questions || part1Data;
+
+        // === CALL 2: Generate Part II ===
+        document.getElementById('loadingDetail').textContent = '🔄 Đang tạo Phần II (đúng/sai)...';
+        const promptP2 = buildPromptPart2(orientation, grade, difficulty, partICount, orientationLabel, gradeLabel);
+        const part2Data = await callGemini(apiKey, model, promptP2);
+        const part2 = part2Data.part2 || part2Data.questions || part2Data;
+
+        const examJson = {
+          title: part1Data.title || 'ĐỀ THI MINH HỌA THPTQG NĂM 2026 – MÔN TIN HỌC',
+          info: part1Data.info || { time: '50 phút', orientation: orientationLabel, grade: gradeLabel },
+          part1: Array.isArray(part1) ? part1 : [],
+          part2: Array.isArray(part2) ? part2 : []
+        };
+
+        state.examData = examJson;
+        renderExam(examJson, orientationLabel, partICount);
+        setLoading(false);
+
+      } catch (err) {
+        setLoading(false);
+        showError('Lỗi: ' + err.message);
+      }
+    }
+
+    // ===== GEMINI API HELPER =====
+    async function callGemini(apiKey, model, prompt, maxRetries = 3) {
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.2, maxOutputTokens: 16384, responseMimeType: 'application/json' }
+          })
+        });
+
+        if (response.status === 429 && attempt < maxRetries) {
+          const errData = await response.json().catch(() => ({}));
+          const retryMatch = JSON.stringify(errData).match(/retry in ([\d.]+)s/i);
+          const waitSec = retryMatch ? Math.ceil(parseFloat(retryMatch[1])) + 2 : 30;
+          document.getElementById('loadingDetail').textContent = `⏳ Quota tạm hết, thử lại sau ${waitSec}s... (lần ${attempt + 1}/${maxRetries})`;
+          await new Promise(r => {
+            let remaining = waitSec;
+            const timer = setInterval(() => {
+              remaining--;
+              document.getElementById('loadingDetail').textContent = `⏳ Đang chờ... ${remaining}s (lần ${attempt + 1}/${maxRetries})`;
+              if (remaining <= 0) { clearInterval(timer); r(); }
+            }, 1000);
+          });
+          continue;
+        }
+
+        if (!response.ok) {
+          const err = await response.json().catch(() => ({}));
+          throw new Error(`HTTP ${response.status}: ${err.error?.message || err.error || 'Lỗi không xác định'}`);
+        }
+
+        const data = await response.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        if (!text) throw new Error('Gemini trả về phản hồi trống.');
+
+        // Parse JSON
+        try {
+          console.log('[AI Response]', text.substring(0, 300));
+          let jsonStr = text.trim();
+          // Remove Markdown JSON block wrapping if it completely encloses the response
+          if (jsonStr.startsWith('```')) {
+            jsonStr = jsonStr.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+          }
+          // Since responseMimeType is application/json, Gemini returns guaranteed valid JSON
+          // However, Gemini sometimes outputs literal newlines INSIDE the JSON strings instead of escaping them as \n.
+          // This breaks JSON.parse(). We use a regex to find all double-quoted strings and escape any literal newlines inside them.
+          jsonStr = jsonStr.replace(/"([^"\\]*(?:\\.[^"\\]*)*)"/g, function(match) {
+            return match.replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/\t/g, '\\t');
+          });
+          
+          return JSON.parse(jsonStr);
+        } catch (e) {
+          console.error('[Parse Error]', e.message, '\n[Raw]:', text.substring(0, 500));
+          throw new Error('AI trả về JSON không hợp lệ. Vui lòng thử lại hoặc kiểm tra API Key.');
+        }
+      }
+      throw new Error('Đã thử nhiều lần nhưng vẫn bị rate limit. Đợi 1-2 phút hoặc đổi model.');
+    }
+
+    // ===== PROMPTS =====
+    function buildPromptPart1(orientation, grade, difficulty, partICount, selectedTopics, orientationLabel, gradeLabel, topicHint) {
+      const difficultyDesc = {
+        standard: 'Nhận biết 40%, Thông hiểu 33%, Vận dụng 27%',
+        easy: 'Nhận biết+Thông hiểu 80%, Vận dụng 20%',
+        hard: 'Vận dụng+Thông hiểu 60%, Nhận biết 40%'
+      }[difficulty];
+      const seed = Math.floor(Math.random() * 100000);
+
+      return `Tạo ${partICount} câu trắc nghiệm Phần I đề thi THPTQG Tin Học (GDPT 2018).
+Định hướng: ${orientationLabel}. Lớp: ${gradeLabel}. Độ khó: ${difficultyDesc}. ${topicHint}. Mẫu ngẫu nhiên: ${seed} (Yêu cầu đề luôn mới lạ, khác biệt hoàn toàn).
+
+Yêu cầu: Mỗi câu 4 lựa chọn A/B/C/D, 1 đáp án đúng.
+- NLa: ${Math.round(partICount * 0.46)} câu | NLb: ${Math.round(partICount * 0.125)} câu | NLc: ${Math.round(partICount * 0.42)} câu
+- Chủ đề: A(Máy tính), B(Mạng), C(CSDL), D(Đạo đức số), E-ICT(Ứng dụng), F-CS(Lập trình), G(Hướng nghiệp)
+- GIẢI THÍCH (EXPLAIN): Thêm trường "explain" giải thích ngắn gọn tại sao sai/đúng DỰA TRÊN KIẾN THỨC CỦA docs.mrschool.vn (chương trình THPT).
+- CHÚ Ý VỀ CODE: Giữ nguyên định dạng, có thể xuống dòng, bọc đoạn code trong \`\`\` (ví dụ: \`\`\`python ... \`\`\`). Dùng \\n nếu xuống dòng.
+- **QUAN TRỌNG**: Trả về JSON hợp lệ, chú ý escape các ký tự đặc biệt như ngoặc kép bên trong nội dung.
+
+Trả JSON: {"title":"ĐỀ THI MINH HỌA THPTQG NĂM 2026 – MÔN TIN HỌC","info":{"time":"50 phút","orientation":"${orientationLabel}","grade":"${gradeLabel}"},"part1":[{"id":"p1_1","num":1,"competency":"NLa","level":"Nhan biet","topic":"A","orientation":"common","question":"...","choices":["A. ...","B. ...","C. ...","D. ..."],"answer":0,"explain":"Giải thích..."}]}`;
+    }
+
+    function buildPromptPart2(orientation, grade, difficulty, partICount, orientationLabel, gradeLabel) {
+      const startNum = partICount + 1;
+      const seed = Math.floor(Math.random() * 100000);
+      return `Tạo 4 câu đúng/sai Phần II đề thi THPTQG Tin Học (GDPT 2018). Mẫu ngẫu nhiên: ${seed} (Tạo dữ liệu mới, không lặp lại).
+Mỗi câu có CÂU DẪN và 4 ý (a,b,c,d), thí sinh đánh Đúng/Sai mỗi ý.
+- Câu ${startNum}: ICT (văn phòng/web/mạng)
+- Câu ${startNum + 1}: CS (thuật toán/lập trình)
+- Câu ${startNum + 2}: ICT hoặc chung
+- Câu ${startNum + 3}: CS hoặc chung
+GIẢI THÍCH (EXPLAIN): Mỗi ý (subs) phải đi kèm trường "explain" giải thích ngắn gọn nguyên nhân Đúng/Sai dựa trên kiến thức của docs.mrschool.vn.
+CHÚ Ý VỀ CODE: Giữ nguyên định dạng, không cần nén 1 dòng, bọc đoạn code bằng \`\`\` . Dùng \\n nếu cần xuống dòng.
+**QUAN TRỌNG**: Trả JSON hợp lệ, cẩn thận escape các dấu nháy bên trong nội dung chữ.
+
+Trả JSON: {"part2":[{"id":"p2_1","num":${startNum},"topic":"E-ICT","orientation":"ict","question":"Câu dẫn...","subs":[{"id":"p2_1_a","label":"a","text":"Nội dung ý a","answer":true,"explain":"Giải thích..."},{"id":"p2_1_b","label":"b","text":"Nội dung ý b","answer":false,"explain":"Giải thích..."},{"id":"p2_1_c","label":"c","text":"Nội dung ý c","answer":true,"explain":"Giải thích..."},{"id":"p2_1_d","label":"d","text":"Nội dung ý d","answer":false,"explain":"Giải thích..."}]}]}`;
+    }
+
+    function buildPrompt() { /* legacy, no longer used */ }
+
+    // ===== RENDER EXAM =====
+    function renderExam(data, orientationLabel, partICount) {
+      document.getElementById('examTitle').textContent = data.title || 'ĐỀ THI MINH HỌA THPTQG – MÔN TIN HỌC';
+      document.getElementById('examOrientation').textContent = orientationLabel;
+      document.getElementById('examQCount').textContent = `${partICount} câu P.I + 4 câu P.II`;
+      document.getElementById('part1Count').textContent = `${data.part1?.length || 0} câu`;
+      document.getElementById('part2Count').textContent = `${data.part2?.length || 0} câu (${(data.part2?.length || 0) * 4} lệnh hỏi)`;
+
+      // Part I
+      const p1El = document.getElementById('part1Questions');
+      p1El.innerHTML = (data.part1 || []).map(q => renderPart1Question(q)).join('');
+
+      // Part II
+      const p2El = document.getElementById('part2Questions');
+      p2El.innerHTML = (data.part2 || []).map(q => renderPart2Question(q)).join('');
+
+      document.getElementById('examWrapper').classList.add('visible');
+      document.getElementById('examProgress').classList.add('visible');
+      updateProgress();
+
+      setTimeout(() => {
+        document.getElementById('examWrapper').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    }
+
+    function levelTag(level) {
+      const map = {
+        'Nhan biet': 'nhan-biet', 'Thong hieu': 'thong-hieu', 'Van dung': 'van-dung',
+        'Nhận biết': 'nhan-biet', 'Thông hiểu': 'thong-hieu', 'Vận dụng': 'van-dung'
+      };
+      const labels = { 'nhan-biet': 'Nhận biết', 'thong-hieu': 'Thông hiểu', 'van-dung': 'Vận dụng' };
+      const cls = map[level] || 'nhan-biet';
+      return `<span class="q-tag ${cls}">${labels[cls]}</span>`;
+    }
+
+    function competencyTag(comp) {
+      const cls = (comp || '').toLowerCase();
+      return `<span class="q-tag ${cls}">${comp || ''}</span>`;
+    }
+
+    function orientationTag(ori, topic) {
+      if (ori === 'ict' || topic?.includes('ICT')) return '<span class="q-tag ict">ICT</span>';
+      if (ori === 'cs' || topic?.includes('CS')) return '<span class="q-tag cs">CS</span>';
+      return '<span class="q-tag" style="background:rgba(148,163,184,0.08);color:var(--text3)">Chung</span>';
+    }
+
+    function renderPart1Question(q) {
+      const letters = ['A', 'B', 'C', 'D'];
+      return `
+      <div class="question-item" id="q_${q.id}">
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <div class="question-num">${q.num}</div>
+          <div style="flex:1;">
+            <div class="question-tags">
+              ${competencyTag(q.competency)}
+              ${levelTag(q.level)}
+              ${orientationTag(q.orientation, q.topic)}
+            </div>
+            <div class="question-text">${escHtml(q.question)}</div>
+            <div class="choices">
+              ${(q.choices || []).map((c, i) => `
+                <div class="choice" id="c_${q.id}_${i}" onclick="selectAnswer('${q.id}', ${i}, ${q.answer})">
+                  <div class="choice-letter">${letters[i]}</div>
+                  <span>${escHtml(c.replace(/^[A-D]\.\s*/, ''))}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function renderPart2Question(q) {
+      return `
+      <div class="question-item" id="q_${q.id}">
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <div class="question-num">${q.num}</div>
+          <div style="flex:1;">
+            <div class="question-tags">
+              ${orientationTag(q.orientation, q.topic)}
+              <span class="q-tag" style="background:rgba(139,92,246,0.15);color:#a78bfa;">Đúng/Sai</span>
+            </div>
+            <div class="question-text" style="margin-bottom:16px;padding:12px 16px;background:var(--surface2);border-radius:8px;border-left:3px solid var(--accent3);">
+              ${escHtml(q.question)}
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${(q.subs || []).map(sub => renderTrueFalseItem(q.id, sub)).join('')}
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function renderTrueFalseItem(qId, sub) {
+      return `
+      <div style="display:flex;align-items:flex-start;gap:10px;padding:10px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;" id="sub_${sub.id}">
+        <span style="font-family:var(--mono);font-size:0.78rem;font-weight:700;color:var(--accent3);min-width:16px;">${sub.label})</span>
+        <span style="flex:1;font-size:0.88rem;line-height:1.5;color:var(--text2);">${escHtml(sub.text)}</span>
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          <button class="tf-btn" id="tf_${sub.id}_true"
+            onclick="selectTF('${qId}', '${sub.id}', true, ${sub.answer})"
+            style="padding:4px 10px;border:1px solid var(--border);background:var(--surface);color:var(--text2);border-radius:5px;font-size:0.75rem;font-weight:600;cursor:pointer;font-family:var(--sans);">Đúng</button>
+          <button class="tf-btn" id="tf_${sub.id}_false"
+            onclick="selectTF('${qId}', '${sub.id}', false, ${sub.answer})"
+            style="padding:4px 10px;border:1px solid var(--border);background:var(--surface);color:var(--text2);border-radius:5px;font-size:0.75rem;font-weight:600;cursor:pointer;font-family:var(--sans);">Sai</button>
+        </div>
+      </div>`;
+    }
+
+    // ===== ANSWER SELECTION =====
+    function selectAnswer(qId, choiceIdx, correctIdx) {
+      if (state.submitted) return;
+      state.answers[qId] = choiceIdx;
+
+      const q = document.getElementById('q_' + qId);
+      q.querySelectorAll('.choice').forEach((el, i) => {
+        el.classList.toggle('selected', i === choiceIdx);
+      });
+      updateProgress();
+    }
+
+    function selectTF(qId, subId, val, correctVal) {
+      if (state.submitted) return;
+      if (!state.answers[qId]) state.answers[qId] = {};
+      state.answers[qId][subId] = val;
+
+      const trueBtn = document.getElementById(`tf_${subId}_true`);
+      const falseBtn = document.getElementById(`tf_${subId}_false`);
+      if (val) {
+        trueBtn.style.background = 'rgba(59,130,246,0.2)'; trueBtn.style.color = 'var(--accent)'; trueBtn.style.borderColor = 'var(--accent)';
+        falseBtn.style.background = 'var(--surface)'; falseBtn.style.color = 'var(--text2)'; falseBtn.style.borderColor = 'var(--border)';
+      } else {
+        falseBtn.style.background = 'rgba(59,130,246,0.2)'; falseBtn.style.color = 'var(--accent)'; falseBtn.style.borderColor = 'var(--accent)';
+        trueBtn.style.background = 'var(--surface)'; trueBtn.style.color = 'var(--text2)'; trueBtn.style.borderColor = 'var(--border)';
+      }
+      updateProgress();
+    }
+
+    function updateProgress() {
+      if (!state.examData) return;
+      const total = (state.examData.part1?.length || 0) + (state.examData.part2?.reduce((s, q) => s + (q.subs?.length || 0), 0) || 0);
+      let done = Object.keys(state.answers).filter(k => !k.startsWith('p2_') || typeof state.answers[k] === 'number').length;
+      // Count TF
+      Object.keys(state.answers).forEach(k => {
+        if (typeof state.answers[k] === 'object') done += Object.keys(state.answers[k]).length;
+      });
+
+      const pct = total ? Math.round(done / total * 100) : 0;
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressDone').textContent = `${done} đã trả lời`;
+      document.getElementById('progressTotal').textContent = `${total} câu`;
+    }
+
+    // ===== SUBMIT =====
+    function submitExam(isReview = false) {
+      if (!state.examData) return;
+      state.submitted = true;
+
+      let p1Correct = 0, p1Total = state.examData.part1?.length || 0;
+      let p2Score = 0, p2Total = state.examData.part2?.length || 0;
+      let wrongItems = [];
+
+      // Grade Part I
+      (state.examData.part1 || []).forEach(q => {
+        const userAns = state.answers[q.id];
+        const correct = q.answer;
+        const qEl = document.getElementById('q_' + q.id);
+        const choices = qEl?.querySelectorAll('.choice');
+        choices?.forEach((el, i) => {
+          el.classList.remove('selected');
+          if (i === correct) el.classList.add('correct');
+          else if (i === userAns && userAns !== correct) el.classList.add('wrong');
+        });
+        if (userAns === correct) {
+          p1Correct++;
+        } else {
+          if (userAns !== undefined) {
+             wrongItems.push(`<li><strong>P.I Câu ${q.num}:</strong> ${escHtml(q.explain || 'Bạn chọn sai. Đáp án đúng là ' + ['A','B','C','D'][correct])}</li>`);
+          } else {
+             wrongItems.push(`<li><strong>P.I Câu ${q.num}:</strong> Chưa làm. Đáp án đúng là ${['A','B','C','D'][correct]}. ${escHtml(q.explain || '')}</li>`);
+          }
+          if (qEl && q.explain && !qEl.querySelector('.explanation')) {
+             const exp = document.createElement('div');
+             exp.className = 'explanation';
+             exp.innerHTML = `<strong>Giải thích (docs.mrschool.vn):</strong> ${escHtml(q.explain)}`;
+             exp.style.cssText = "margin-top:12px;padding:12px;background:rgba(239,68,68,0.1);border-left:4px solid var(--red);border-radius:4px;font-size:0.85rem;";
+             qEl.appendChild(exp);
+          }
+        }
+      });
+
+      // Grade Part II
+      (state.examData.part2 || []).forEach(q => {
+        const userSubs = state.answers[q.id] || {};
+        let subCorrect = 0;
+        (q.subs || []).forEach(sub => {
+          const userVal = userSubs[sub.id];
+          const isCorrect = userVal === sub.answer;
+          if (isCorrect) subCorrect++;
+          else {
+             if (userVal !== undefined) {
+                 wrongItems.push(`<li><strong>P.II Câu ${q.num} - Ý ${sub.label}:</strong> ${escHtml(sub.explain || 'Bạn chọn sai. Đáp án đúng là ' + (sub.answer ? 'Đúng' : 'Sai'))}</li>`);
+             } else {
+                 wrongItems.push(`<li><strong>P.II Câu ${q.num} - Ý ${sub.label}:</strong> Chưa làm. Đáp án đúng là ${sub.answer ? 'Đúng' : 'Sai'}. ${escHtml(sub.explain || '')}</li>`);
+             }
+          }
+          // Visual feedback
+          const trueBtn = document.getElementById(`tf_${sub.id}_true`);
+          const falseBtn = document.getElementById(`tf_${sub.id}_false`);
+          if (trueBtn && falseBtn) {
+            if (sub.answer) {
+              trueBtn.style.background = 'rgba(16,185,129,0.2)'; trueBtn.style.color = 'var(--green)'; trueBtn.style.borderColor = 'var(--green)';
+            } else {
+              falseBtn.style.background = 'rgba(16,185,129,0.2)'; falseBtn.style.color = 'var(--green)'; falseBtn.style.borderColor = 'var(--green)';
+            }
+            if (userVal !== undefined && userVal !== sub.answer) {
+              const wrongBtn = document.getElementById(`tf_${sub.id}_${userVal}`);
+              if (wrongBtn) { wrongBtn.style.background = 'rgba(239,68,68,0.15)'; wrongBtn.style.color = 'var(--red)'; wrongBtn.style.borderColor = 'var(--red)'; }
+            }
+            if (!isCorrect && sub.explain) {
+               const subEl = trueBtn.parentElement.parentElement;
+               if (!subEl.querySelector('.explanation')) {
+                  const exp = document.createElement('div');
+                  exp.className = 'explanation';
+                  exp.innerHTML = `<strong>Giải thích (docs.mrschool.vn):</strong> ${escHtml(sub.explain)}`;
+                  exp.style.cssText = "margin-top:6px;padding:8px;background:rgba(239,68,68,0.1);border-left:4px solid var(--red);border-radius:4px;font-size:0.8rem;width:100%;word-break:break-word;";
+                  subEl.insertAdjacentElement('afterend', exp);
+               }
+            }
+          }
+        });
+        // Scoring: 2 correct = 0.5pt, 3 = 0.75pt, 4 = 1pt
+        if (subCorrect === 4) p2Score += 1;
+        else if (subCorrect === 3) p2Score += 0.5;
+        else if (subCorrect === 2) p2Score += 0.25;
+        else if (subCorrect === 1) p2Score += 0.1;
+      });
+
+      const p1Score = p1Correct * 0.25;
+      const totalScore = p1Score + p2Score;
+      const pct = Math.round(totalScore / 10 * 100);
+
+      // Show score
+      const scoreEl = document.getElementById('scorePanel');
+      scoreEl.classList.add('visible');
+      document.getElementById('scoreCircle').style.setProperty('--pct', pct + '%');
+      document.getElementById('scoreNum').textContent = totalScore.toFixed(2) + '/10';
+      document.getElementById('scoreLabel').textContent = getScoreLabel(totalScore);
+      document.getElementById('scoreSub').textContent = `Phần I: ${p1Correct}/${p1Total} đúng (${p1Score.toFixed(2)}đ) | Phần II: ${p2Score.toFixed(2)}đ`;
+      
+      let summaryStr = wrongItems.length > 0 
+        ? `<div style="text-align:left;background:rgba(239,68,68,0.1);padding:16px;border-radius:8px;margin-top:20px;border:1px solid rgba(239,68,68,0.3);">
+             <h4 style="color:var(--red);margin-bottom:8px;">📌 Tổng kết các lỗi sai cần lưu ý:</h4>
+             <ul style="padding-left:18px;font-size:0.85rem;color:var(--text2);line-height:1.6;display:flex;flex-direction:column;gap:6px;">
+                ${wrongItems.join('')}
+             </ul>
+           </div>`
+        : `<div style="margin-top:16px;color:var(--green);font-weight:bold;">🎉 Tuyệt vời! Bạn đã trả lời đúng hoàn toàn 100%.</div>`;
+
+      document.getElementById('scoreBreakdown').innerHTML = `
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <div class="breakdown-item"><div class="n" style="color:var(--accent);">${p1Correct}/${p1Total}</div><div class="l">Phần I đúng</div></div>
+        <div class="breakdown-item"><div class="n" style="color:var(--accent3);">${p2Score.toFixed(1)}đ</div><div class="l">Phần II điểm</div></div>
+        <div class="breakdown-item"><div class="n" style="color:${totalScore >= 5 ? 'var(--green)' : 'var(--red)'};">${totalScore.toFixed(2)}</div><div class="l">Tổng điểm</div></div>
+      </div>
+      ${summaryStr}
+    `;
+      if (!isReview) {
+         scoreEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      // Save History
+      if (!isReview) {
+        const histItem = {
+          id: Date.now().toString(),
+          date: new Date().toISOString(),
+          score: totalScore,
+          p1: p1Score,
+          p2: p2Score,
+          title: state.examData.title || 'Đề thi THPTQG Tin Học',
+          examData: state.examData,
+          answers: state.answers
+        };
+        let history = JSON.parse(localStorage.getItem('thptqg_history') || '[]');
+        history.unshift(histItem);
+        localStorage.setItem('thptqg_history', JSON.stringify(history));
+      }
+    }
+
+    function getScoreLabel(score) {
+      if (score >= 9) return '🏆 Xuất sắc!';
+      if (score >= 8) return '🌟 Giỏi!';
+      if (score >= 7) return '✅ Khá tốt';
+      if (score >= 5) return '📚 Trung bình';
+      return '💪 Cần ôn tập thêm';
+    }
+
+    function reviewAnswers() {
+      document.getElementById('examWrapper').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function showAnswerKey() {
+      if (!state.examData) return;
+      const letters = ['A', 'B', 'C', 'D'];
+      let txt = '=== ĐÁP ÁN PHẦN I ===\n';
+      (state.examData.part1 || []).forEach(q => {
+        txt += `Câu ${q.num}: ${letters[q.answer]}\n`;
+      });
+      txt += '\n=== ĐÁP ÁN PHẦN II ===\n';
+      (state.examData.part2 || []).forEach(q => {
+        txt += `Câu ${q.num}:\n`;
+        (q.subs || []).forEach(sub => {
+          txt += `  ${sub.label}) ${sub.answer ? 'ĐÚNG' : 'SAI'}\n`;
+        });
+      });
+      alert(txt);
+    }
+
+    function printExam() {
+      window.print();
+    }
+
+    // ===== UI HELPERS =====
+    function setLoading(val) {
+      const btn = document.getElementById('genBtn');
+      const overlay = document.getElementById('loadingOverlay');
+      btn.disabled = val;
+      btn.classList.toggle('loading', val);
+      overlay.classList.toggle('visible', val);
+    }
+
+    function showError(msg) {
+      const el = document.getElementById('gen-error');
+      el.style.display = 'flex';
+      el.innerHTML = '⚠️ ' + escHtml(msg);
+    }
+
+    function hideError() {
+      document.getElementById('gen-error').style.display = 'none';
+    }
+
+    function escHtml(str) {
+      if (!str) return '';
+      let s = String(str);
+      
+      // Map ``` code blocks
+      const codeBlocks = [];
+      s = s.replace(/```(?:\w+)?\n?([\s\S]*?)```/g, (_, code) => {
+        codeBlocks.push(code);
+        return `__BLOCK_${codeBlocks.length - 1}__`;
+      });
+
+      // Map ` inline code
+      const codeInlines = [];
+      s = s.replace(/`([^`]+)`/g, (_, code) => {
+        codeInlines.push(code);
+        return `__INLINE_${codeInlines.length - 1}__`;
+      });
+
+      // Escape HTML outside of code
+      s = s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
+
+      // Restore blocks
+      s = s.replace(/__BLOCK_(\d+)__/g, (_, idx) => {
+          let code = codeBlocks[idx].replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return `<div class="code-block-wrapper"><code class="code-block">${formatCode(code)}</code></div>`;
+      });
+      s = s.replace(/__INLINE_(\d+)__/g, (_, idx) => {
+          let code = codeInlines[idx].replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return `<code class="code-inline">${formatCode(code)}</code>`;
+      });
+
+      return s;
+    }
+
+    function formatCode(code) {
+      // Apply syntax highlighting, avoid matching inside tags
+      let lines = code
+        .replace(/(#[^\n]*)/g, '<span class="code-comment">$1</span>')
+        .replace(/\b(def|return|if|else|elif|for|while|in|import|from|print|input|True|False|None|and|or|not|class|try|except|range|len|int|str|float|list|dict|break|continue|pass|lambda|with|as|yield|global)\b/g, '<span class="code-keyword">$1</span>');
+      return lines;
+    }
+
+    // ===== BOOT =====
+    init();
+  </script>
+</body>
+
+</html>
